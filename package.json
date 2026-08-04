@@ -2,14 +2,19 @@
   "name": "pvpoke-converter",
   "version": "0.0.1",
   "description": "Convert between dracoviz and pvpoke Pokemon team data formats",
-  "main": "./dist/index.cjs",
+  "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
     }
   },
   "sideEffects": false,
@@ -32,6 +37,17 @@
     "pvp"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeveloperKhan/pvpoke-converter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DeveloperKhan/pvpoke-converter/issues"
+  },
+  "homepage": "https://github.com/DeveloperKhan/pvpoke-converter#readme",
+  "engines": {
+    "node": ">=18"
+  },
   "devDependencies": {
     "tsup": "^8.0.0",
     "typescript": "^5.0.0",
